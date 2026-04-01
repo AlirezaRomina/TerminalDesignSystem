@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHOSPHOR — Component Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="terminal.css" />
+
+  <style>
+    /* ── Showcase-only styles (not part of design system) ── */
+
+    .showcase-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 200px;
+      background: var(--bg-base);
+      border-right: var(--border-dim);
+      padding: var(--space-6) 0;
+      overflow-y: auto;
+      z-index: 100;
+    }
+
+    .showcase-nav .nav-title {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      color: var(--color-primary);
+      text-shadow: var(--text-glow-xs);
+      padding: 0 var(--space-5) var(--space-4);
+      border-bottom: var(--border-dim);
+      margin-bottom: var(--space-3);
+      text-transform: uppercase;
+    }
+
+    .showcase-nav a {
+      display: block;
+      padding: var(--space-2) var(--space-5);
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-normal);
+      color: var(--color-text-faint);
+      text-decoration: none;
+      transition: color var(--duration-fast);
+      text-transform: uppercase;
+    }
+    .showcase-nav a:hover { color: var(--color-primary); }
+
+    .showcase-main {
+      margin-left: 200px;
+      padding: var(--space-8) var(--space-8) var(--space-16);
+      max-width: 860px;
+    }
+
+    .section {
+      margin-bottom: var(--space-16);
+      scroll-margin-top: var(--space-6);
+    }
+
+    .section-header {
+      font-size: var(--text-xs);
+      letter-spacing: var(--tracking-widest);
+      color: var(--color-primary);
+      text-shadow: var(--text-glow-xs);
+      text-transform: uppercase;
+      border-bottom: var(--border-bright);
+      box-shadow: 0 1px 0 rgba(0,255,65,0.2);
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-7);
+    }
+
+    .component-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: flex-start;
+      margin-bottom: var(--space-5);
+    }
+
+    .component-label {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-widest);
+      color: var(--color-text-faint);
+      text-transform: uppercase;
+      margin-bottom: var(--space-2);
+    }
+
+    .component-block {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .color-swatch {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+    .swatch {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      height: 32px;
+    }
+    .swatch-chip {
+      width: 40px;
+      height: 100%;
+      border-radius: var(--radius-xs);
+      flex-shrink: 0;
+    }
+    .swatch-info {
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-normal);
+      color: var(--color-text-dim);
+    }
+    .swatch-name { font-weight: var(--weight-bold); color: var(--color-text-base); }
+
+    .glow-demo-box {
+      width: 60px;
+      height: 60px;
+      background: var(--bg-base);
+      border: var(--border-bright);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-2xs);
+      letter-spacing: var(--tracking-wider);
+      color: var(--color-primary);
+      text-transform: uppercase;
+    }
+
+    .type-preview {
+      padding: var(--space-3) 0;
+      border-bottom: var(--border-dim);
+    }
+    .type-meta {
+      font-size: var(--text-2xs);
+      color: var(--color-text-faint);
+      letter-spacing: var(--tracking-normal);
+      margin-top: var(--space-1);
+    }
+
+    .demo-card {
+      background: var(--bg-base);
+      border: var(--border-dim);
+      border-radius: var(--radius-sm);
+      padding: var(--space-4);
+      margin-bottom: var(--space-3);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-primary);
+      background: var(--phosphor-900);
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--phosphor-800);
+    }
+
+    .animation-demo {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+
+    .anim-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .anim-box {
+      width: 48px;
+      height: 48px;
+      background: var(--bg-base);
+      border: var(--border-glow);
+      border-radius: var(--radius-sm);
+      box-shadow: var(--glow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-base);
+    }
+
+    .hero-header {
+      text-align: center;
+      padding: var(--space-10) 0 var(--space-12);
+      border-bottom: var(--border-dim);
+      margin-bottom: var(--space-10);
+    }
+  </style>
+</head>
+<body class="scanlines">
+
+<!-- Sidebar Nav -->
+<nav class="showcase-nav">
+  <div class="nav-title">PHOSPHOR<br>SYSTEM</div>
+  <a href="#colours">Colours</a>
+  <a href="#typography">Typography</a>
+  <a href="#glow">Glow</a>
+  <a href="#buttons">Buttons</a>
+  <a href="#type-selector">Selectors</a>
+  <a href="#tabs">Tabs</a>
+  <a href="#inputs">Inputs</a>
+  <a href="#cards">Cards</a>
+  <a href="#tally">Tally Dots</a>
+  <a href="#badges">Badges</a>
+  <a href="#progress">Progress</a>
+  <a href="#lists">Lists</a>
+  <a href="#dividers">Dividers</a>
+  <a href="#toasts">Toasts</a>
+  <a href="#cursor">Cursor</a>
+  <a href="#loading">Loading</a>
+  <a href="#animation">Animation</a>
+  <a href="#spacing">Spacing</a>
+</nav>
+
+<main class="showcase-main">
+
+  <!-- Hero -->
+  <div class="hero-header">
+    <div class="t-screen-header" style="font-size:var(--text-md);margin-bottom:var(--space-3)">PHOSPHOR</div>
+    <div class="t-label" style="margin-bottom:var(--space-4)">Design System — Component Showcase</div>
+    <div class="t-faint t-body" style="font-size:var(--text-xs);max-width:480px;margin:0 auto">
+      Every component, token, glyph, and animation defined in the system. Reference this file when building new apps with the PHOSPHOR design language.
+    </div>
+  </div>
+
+  <!-- ══ COLOURS ══════════════════════════════════════════════════════════ -->
+  <section class="section" id="colours">
+    <div class="section-header">01 — Colours</div>
+
+    <div class="component-label">Phosphor Green Scale</div>
+    <div class="color-swatch" style="margin-bottom:var(--space-7)">
+      <div class="swatch"><div class="swatch-chip" style="background:#e0ffe8;box-shadow:0 0 6px #e0ffe8"></div><div class="swatch-info"><span class="swatch-name">--phosphor-100</span> &nbsp; #e0ffe8 &nbsp; Extreme highlight</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#b0ffb0;box-shadow:0 0 6px rgba(176,255,176,0.6)"></div><div class="swatch-info"><span class="swatch-name">--phosphor-200</span> &nbsp; #b0ffb0 &nbsp; Body text</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#39ff14;box-shadow:0 0 8px #39ff14"></div><div class="swatch-info"><span class="swatch-name">--phosphor-300</span> &nbsp; #39ff14 &nbsp; Neon bright</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#00ff41;box-shadow:0 0 10px #00ff41"></div><div class="swatch-info"><span class="swatch-name">--phosphor-400</span> &nbsp; #00ff41 &nbsp; ★ Core phosphor</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#00cc34"></div><div class="swatch-info"><span class="swatch-name">--phosphor-500</span> &nbsp; #00cc34 &nbsp; Hover state</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#00b82e"></div><div class="swatch-info"><span class="swatch-name">--phosphor-600</span> &nbsp; #00b82e &nbsp; Dimmed accent</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#008520"></div><div class="swatch-info"><span class="swatch-name">--phosphor-700</span> &nbsp; #008520 &nbsp; Muted interactive</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#2a5a2a;border:1px solid #3a6a3a"></div><div class="swatch-info"><span class="swatch-name">--phosphor-800</span> &nbsp; #2a5a2a &nbsp; Border green</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#1a3a1a;border:1px solid #2a4a2a"></div><div class="swatch-info"><span class="swatch-name">--phosphor-850</span> &nbsp; #1a3a1a &nbsp; Raised surface</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#0d200d;border:1px solid #1a3a1a"></div><div class="swatch-info"><span class="swatch-name">--phosphor-900</span> &nbsp; #0d200d &nbsp; Near-void surface</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#050905;border:1px solid #0d200d"></div><div class="swatch-info"><span class="swatch-name">--phosphor-950</span> &nbsp; #050905 &nbsp; Deepest void</div></div>
+    </div>
+
+    <div class="component-label">Background Stack</div>
+    <div class="color-swatch" style="margin-bottom:var(--space-7)">
+      <div class="swatch"><div class="swatch-chip" style="background:#050905;border:1px solid #0d200d"></div><div class="swatch-info"><span class="swatch-name">--bg-void</span> &nbsp; #050905 &nbsp; Page background</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#0a0f0a;border:1px solid #1a3a1a"></div><div class="swatch-info"><span class="swatch-name">--bg-base</span> &nbsp; #0a0f0a &nbsp; Panels, cards</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#0f160f;border:1px solid #1a3a1a"></div><div class="swatch-info"><span class="swatch-name">--bg-raised</span> &nbsp; #0f160f &nbsp; Modals</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#141e14;border:1px solid #2a5a2a"></div><div class="swatch-info"><span class="swatch-name">--bg-overlay</span> &nbsp; #141e14 &nbsp; Tooltips</div></div>
+    </div>
+
+    <div class="component-label">Status Colours</div>
+    <div class="color-swatch">
+      <div class="swatch"><div class="swatch-chip" style="background:#00ff41;box-shadow:0 0 8px #00ff41"></div><div class="swatch-info"><span class="swatch-name">--status-ok</span> &nbsp; #00ff41 &nbsp; Success, active, live</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ffd700;box-shadow:0 0 8px rgba(255,215,0,0.6)"></div><div class="swatch-info"><span class="swatch-name">--status-warn</span> &nbsp; #ffd700 &nbsp; Warning, attention</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#ff3b3b;box-shadow:0 0 8px rgba(255,59,59,0.6)"></div><div class="swatch-info"><span class="swatch-name">--status-error</span> &nbsp; #ff3b3b &nbsp; Error, failure</div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#00d4ff;box-shadow:0 0 8px rgba(0,212,255,0.6)"></div><div class="swatch-info"><span class="swatch-name">--status-info</span> &nbsp; #00d4ff &nbsp; Informational</div></div>
+    </div>
+  </section>
+
+  <!-- ══ TYPOGRAPHY ════════════════════════════════════════════════════════ -->
+  <section class="section" id="typography">
+    <div class="section-header">02 — Typography</div>
+
+    <div class="component-label">Type Scale</div>
+    <div style="margin-bottom:var(--space-7)">
+      <div class="type-preview"><span style="font-size:var(--text-4xl);font-weight:700;color:var(--color-primary);text-shadow:var(--text-glow-lg)">Aa</span><div class="type-meta">--text-4xl · 4rem · 64px · Hero, log button</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-3xl);font-weight:700;color:var(--color-primary);text-shadow:var(--text-glow-md)">Aa — 42</span><div class="type-meta">--text-3xl · 2.75rem · 44px · Tally hero number</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-2xl);font-weight:700;color:var(--color-primary);text-shadow:var(--text-glow-sm)">Aa — 2026</span><div class="type-meta">--text-2xl · 2rem · 32px · Display numbers</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-xl);font-weight:700;color:var(--color-primary)">SECTION HEADING</span><div class="type-meta">--text-xl · 1.5rem · 24px · Panel headings</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-lg);font-weight:600;color:var(--color-text-base)">Subsection Title</span><div class="type-meta">--text-lg · 1.25rem · 20px · Section headings</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-md)">Standard emphasis text</span><div class="type-meta">--text-md · 1rem · 16px · Emphasis body</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-base)">Primary body copy. Ticket logged at 09:14 AM on Phone.</span><div class="type-meta">--text-base · 0.875rem · 14px · Body copy</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-sm);color:var(--color-text-dim)">BUTTON LABEL &nbsp;·&nbsp; TAB TEXT &nbsp;·&nbsp; SECONDARY BODY</span><div class="type-meta">--text-sm · 0.75rem · 12px · Buttons, tabs, secondary</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-xs);color:var(--color-text-faint);letter-spacing:var(--tracking-widest)">CAPTION · EYEBROW · METADATA</span><div class="type-meta">--text-xs · 0.65rem · 10.4px · Captions, labels</div></div>
+      <div class="type-preview"><span style="font-size:var(--text-2xs);color:var(--color-text-faint);letter-spacing:var(--tracking-widest)">MICRO LABEL · BADGE</span><div class="type-meta">--text-2xs · 0.55rem · 8.8px · Micro labels, chips</div></div>
+    </div>
+
+    <div class="component-label">Text Classes</div>
+    <div class="demo-card">
+      <p class="t-screen-header" style="margin-bottom:var(--space-3)">[ SCREEN HEADER ]</p>
+      <p class="t-heading" style="margin-bottom:var(--space-3)">Section Heading</p>
+      <p class="t-label" style="margin-bottom:var(--space-3)">Section Label</p>
+      <p class="t-body" style="margin-bottom:var(--space-3)">Body text. Ticket counter logged 17 items today across Phone, Chat, and Email channels.</p>
+      <p class="t-hero-number" style="margin-bottom:var(--space-3)">42</p>
+      <p class="t-muted" style="margin-bottom:var(--space-3)">Muted text — secondary context</p>
+      <p class="t-faint">Faint text — metadata, timestamps</p>
+    </div>
+
+    <div class="component-label">Glow Levels on Text</div>
+    <div class="demo-card">
+      <p style="color:var(--color-primary);font-size:var(--text-md);font-weight:700;margin-bottom:var(--space-3)" class="glow-xs">GLOW-XS — Subtle halo</p>
+      <p style="color:var(--color-primary);font-size:var(--text-md);font-weight:700;margin-bottom:var(--space-3)" class="glow-sm">GLOW-SM — Soft luminescence</p>
+      <p style="color:var(--color-primary);font-size:var(--text-md);font-weight:700;margin-bottom:var(--space-3)" class="glow-md">GLOW-MD — Visible glow</p>
+      <p style="color:var(--color-primary);font-size:var(--text-md);font-weight:700;margin-bottom:var(--space-3)" class="glow-lg">GLOW-LG — Strong phosphor</p>
+      <p style="color:var(--color-primary);font-size:var(--text-md);font-weight:700" class="glow-xl">GLOW-XL — Maximum emission</p>
+    </div>
+  </section>
+
+  <!-- ══ GLOW ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="glow">
+    <div class="section-header">03 — Glow System</div>
+
+    <div class="component-label">Box Glow Levels</div>
+    <div class="component-row" style="margin-bottom:var(--space-7)">
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-xs">XS</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-xs</span>
+      </div>
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-sm">SM</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-sm</span>
+      </div>
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-md">MD</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-md</span>
+      </div>
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-lg">LG</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-lg</span>
+      </div>
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-xl">XL</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-xl</span>
+      </div>
+      <div class="anim-item">
+        <div class="glow-demo-box box-glow-burst">BST</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">glow-burst</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BUTTONS ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="buttons">
+    <div class="section-header">04 — Buttons</div>
+
+    <div class="component-label">Variants</div>
+    <div class="component-row" style="margin-bottom:var(--space-5)">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-ghost">Ghost</button>
+      <button class="btn btn-glow">Glow</button>
+      <button class="btn btn-danger">Danger</button>
+      <button class="btn btn-muted">Muted</button>
+      <button class="btn btn-primary" disabled>Disabled</button>
+    </div>
+
+    <div class="component-label">Sizes</div>
+    <div class="component-row" style="margin-bottom:var(--space-7);align-items:center">
+      <button class="btn btn-primary btn-xs">XS Button</button>
+      <button class="btn btn-primary btn-sm">SM Button</button>
+      <button class="btn btn-primary">Default</button>
+      <button class="btn btn-primary btn-lg">LG Button</button>
+      <button class="btn btn-primary btn-xl">XL Button</button>
+    </div>
+
+    <div class="component-label">The Log Button (full width)</div>
+    <button class="btn-log">+</button>
+  </section>
+
+  <!-- ══ TYPE SELECTOR ══════════════════════════════════════════════════════ -->
+  <section class="section" id="type-selector">
+    <div class="section-header">05 — Type Selector</div>
+
+    <div class="component-label">Ticket Type Selector</div>
+    <div class="type-selector" style="margin-bottom:var(--space-5)">
+      <button class="type-btn active" data-type="Phone">PHONE</button>
+      <button class="type-btn" data-type="Chat">CHAT</button>
+      <button class="type-btn" data-type="Email">EMAIL</button>
+    </div>
+    <p class="t-label">Selected: <span id="selectedType" class="t-body" style="color:var(--color-primary)">PHONE</span></p>
+  </section>
+
+  <!-- ══ TABS ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="tabs">
+    <div class="section-header">06 — Tabs</div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="alpha">ALPHA</button>
+      <button class="tab-btn" data-tab="beta">BETA</button>
+      <button class="tab-btn" data-tab="gamma">GAMMA</button>
+    </div>
+    <div id="tab-alpha" class="tab-panel active">
+      <div class="demo-card"><p class="t-label">Alpha panel content</p><p class="t-body" style="margin-top:var(--space-2)">This is the first tab panel. Content loads here.</p></div>
+    </div>
+    <div id="tab-beta" class="tab-panel">
+      <div class="demo-card"><p class="t-label">Beta panel content</p><p class="t-body" style="margin-top:var(--space-2)">Second tab panel. Data would render here.</p></div>
+    </div>
+    <div id="tab-gamma" class="tab-panel">
+      <div class="demo-card"><p class="t-label">Gamma panel content</p><p class="t-body" style="margin-top:var(--space-2)">Third panel. Lazily loaded on first visit.</p></div>
+    </div>
+  </section>
+
+  <!-- ══ INPUTS ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="inputs">
+    <div class="section-header">07 — Inputs</div>
+
+    <div class="component-row" style="align-items:flex-start">
+      <div class="component-block">
+        <div class="input-group">
+          <label class="input-label">Standard Input</label>
+          <input class="input" type="text" placeholder="TYPE HERE_" />
+        </div>
+      </div>
+      <div class="component-block">
+        <div class="input-group error">
+          <label class="input-label">Error State</label>
+          <input class="input" type="text" value="invalid@entry" />
+          <span class="input-error-msg">ERROR: Invalid format detected</span>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:var(--space-4)">
+      <div class="input-group">
+        <label class="input-label">Textarea</label>
+        <textarea class="textarea" placeholder="MULTI-LINE INPUT&#10;TYPE HERE_" rows="3"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CARDS ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="cards">
+    <div class="section-header">08 — Cards & Panels</div>
+
+    <div class="component-row" style="align-items:flex-start">
+      <div class="component-block">
+        <div class="component-label">Default Card</div>
+        <div class="card">
+          <p class="t-label">Card Title</p>
+          <p class="t-body" style="margin-top:var(--space-2)">Standard panel surface for grouping related content.</p>
+        </div>
+      </div>
+      <div class="component-block">
+        <div class="component-label">Raised Card</div>
+        <div class="card-raised">
+          <p class="t-label">Raised Surface</p>
+          <p class="t-body" style="margin-top:var(--space-2)">Elevated surface for modals and popovers.</p>
+        </div>
+      </div>
+    </div>
+    <div class="component-row" style="margin-top:var(--space-5);align-items:flex-start">
+      <div class="component-block">
+        <div class="component-label">Glow Card</div>
+        <div class="card-glow">
+          <p class="t-label">Featured Panel</p>
+          <p class="t-body" style="margin-top:var(--space-2)">Highlighted panel with border glow for featured content.</p>
+        </div>
+      </div>
+      <div class="component-block">
+        <div class="component-label">Terminal Card</div>
+        <div class="card-terminal">
+          <div class="card-header">
+            <span class="card-title">SYSTEM STATUS</span>
+            <span class="badge badge-ok">LIVE</span>
+          </div>
+          <p class="t-body">Top accent border anchors this panel as a primary data view.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TALLY DOTS ════════════════════════════════════════════════════════ -->
+  <section class="section" id="tally">
+    <div class="section-header">09 — Tally Dots</div>
+
+    <div class="component-label">Count: 17 (3 groups of 5 + 2)</div>
+    <div style="margin-bottom:var(--space-5)">
+      <div class="t-hero-number" style="margin-bottom:var(--space-4)">17</div>
+      <div class="tally-dots" id="tallyDemo"></div>
+    </div>
+
+    <div class="component-label">Dot Sizes</div>
+    <div class="component-row" style="align-items:center;margin-bottom:var(--space-5)">
+      <div class="anim-item">
+        <div class="dot dot-sm"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">dot-sm</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">dot</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot dot-lg"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">dot-lg</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot dot-unlit"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">unlit</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot dot-warn"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">warn</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot dot-error"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">error</span>
+      </div>
+      <div class="anim-item">
+        <div class="dot dot-info"></div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">info</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ BADGES ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="badges">
+    <div class="section-header">10 — Status Indicators & Badges</div>
+
+    <div class="component-label">Status Dots (animated)</div>
+    <div class="component-row" style="align-items:center;margin-bottom:var(--space-5)">
+      <div class="anim-item"><div class="status-dot"></div><span style="font-size:var(--text-2xs);color:var(--color-text-faint)">ok</span></div>
+      <div class="anim-item"><div class="status-dot warn"></div><span style="font-size:var(--text-2xs);color:var(--color-text-faint)">warn</span></div>
+      <div class="anim-item"><div class="status-dot error"></div><span style="font-size:var(--text-2xs);color:var(--color-text-faint)">error</span></div>
+      <div class="anim-item"><div class="status-dot idle"></div><span style="font-size:var(--text-2xs);color:var(--color-text-faint)">idle</span></div>
+    </div>
+
+    <div class="component-label">Badges</div>
+    <div class="component-row">
+      <span class="badge badge-ok"><span class="status-dot" style="width:5px;height:5px"></span>LIVE</span>
+      <span class="badge badge-warn">DEGRADED</span>
+      <span class="badge badge-error">OFFLINE</span>
+      <span class="badge badge-info">SYNCING</span>
+      <span class="badge badge-muted">IDLE</span>
+    </div>
+  </section>
+
+  <!-- ══ PROGRESS ══════════════════════════════════════════════════════════ -->
+  <section class="section" id="progress">
+    <div class="section-header">11 — Progress Bar</div>
+
+    <div class="component-label">Static</div>
+    <div class="progress" style="margin-bottom:var(--space-4)">
+      <div class="progress-fill" style="width:65%"></div>
+    </div>
+
+    <div class="component-label">Animated Glow</div>
+    <div class="progress" style="margin-bottom:var(--space-4)">
+      <div class="progress-fill animated" style="width:42%"></div>
+    </div>
+
+    <div class="component-label">Full</div>
+    <div class="progress">
+      <div class="progress-fill" style="width:100%"></div>
+    </div>
+  </section>
+
+  <!-- ══ LISTS ══════════════════════════════════════════════════════════════ -->
+  <section class="section" id="lists">
+    <div class="section-header">12 — Data Lists</div>
+
+    <div class="component-label">History-style List</div>
+    <ul class="data-list">
+      <li class="data-row"><span class="data-row__label">2026-04-01</span><span class="data-row__value">42 tickets</span></li>
+      <li class="data-row"><span class="data-row__label">2026-03-31</span><span class="data-row__value">38 tickets</span></li>
+      <li class="data-row"><span class="data-row__label">2026-03-30</span><span class="data-row__value">55 tickets</span></li>
+      <li class="data-row"><span class="data-row__label">2026-03-29</span><span class="data-row__value">29 tickets</span></li>
+    </ul>
+  </section>
+
+  <!-- ══ DIVIDERS ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="dividers">
+    <div class="section-header">13 — Dividers</div>
+
+    <div class="component-label">Default</div>
+    <div class="divider"></div>
+
+    <div class="component-label">Bright</div>
+    <div class="divider-bright"></div>
+
+    <div class="component-label">With Label</div>
+    <div class="divider-label"><span>SECTION BREAK</span></div>
+  </section>
+
+  <!-- ══ TOASTS ═════════════════════════════════════════════════════════════ -->
+  <section class="section" id="toasts">
+    <div class="section-header">14 — Toasts</div>
+    <div class="component-label">Fire a toast notification</div>
+    <div class="component-row">
+      <button class="btn btn-ghost btn-sm" onclick="Toast.show('Ticket logged successfully.', 'ok')">✓ OK Toast</button>
+      <button class="btn btn-ghost btn-sm" onclick="Toast.show('Daily limit approaching.', 'warn')">⚠ Warn Toast</button>
+      <button class="btn btn-ghost btn-sm" onclick="Toast.show('Connection failed. Retry.', 'error')">✕ Error Toast</button>
+      <button class="btn btn-ghost btn-sm" onclick="Toast.show('Syncing with server…', 'info')">ℹ Info Toast</button>
+    </div>
+  </section>
+
+  <!-- ══ CURSOR ═════════════════════════════════════════════════════════════ -->
+  <section class="section" id="cursor">
+    <div class="section-header">15 — Cursor Blink</div>
+
+    <div class="demo-card">
+      <p class="t-body" style="margin-bottom:var(--space-3)">
+        <span style="color:var(--color-primary)">ALI@TERMINAL</span>
+        <span class="t-muted"> ~ $ </span>
+        <span>run ticket-counter</span>
+        <span class="cursor-blink"></span>
+      </p>
+      <p class="t-body" style="margin-bottom:var(--space-3)">
+        <span style="color:var(--color-primary)">INPUT</span>
+        <span class="t-muted"> › </span>
+        <span>type here</span>
+        <span class="cursor-blink cursor-bar"></span>
+      </p>
+      <p class="t-body">
+        <span style="color:var(--color-primary)">SEARCH</span>
+        <span class="t-muted"> › </span>
+        <span>query</span>
+        <span class="cursor-blink cursor-underscore"></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ══ LOADING ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="loading">
+    <div class="section-header">16 — Loading States</div>
+
+    <div class="component-label">Text Spinner</div>
+    <div class="component-row" style="margin-bottom:var(--space-5)">
+      <span class="spinner-text" id="spinnerDemo">⠋</span>
+      <span class="t-label" style="margin-left:var(--space-3)">LOADING DATA</span>
+    </div>
+
+    <div class="component-label">Block Loading Bar</div>
+    <div class="loading-bar" style="margin-bottom:var(--space-5)">
+      <div class="loading-bar__block"></div>
+      <div class="loading-bar__block"></div>
+      <div class="loading-bar__block"></div>
+      <div class="loading-bar__block"></div>
+      <div class="loading-bar__block"></div>
+    </div>
+
+    <div class="component-label">Skeleton / Placeholder</div>
+    <div class="skeleton" style="height:14px;width:60%;margin-bottom:var(--space-2)"></div>
+    <div class="skeleton" style="height:14px;width:80%;margin-bottom:var(--space-2)"></div>
+    <div class="skeleton" style="height:14px;width:45%"></div>
+  </section>
+
+  <!-- ══ ANIMATION ══════════════════════════════════════════════════════════ -->
+  <section class="section" id="animation">
+    <div class="section-header">17 — Animation</div>
+
+    <div class="component-label">Phosphor On (click to replay)</div>
+    <div class="component-row" style="margin-bottom:var(--space-5)">
+      <div class="anim-item" onclick="this.querySelector('.anim-box').classList.remove('phosphor-on');void this.querySelector('.anim-box').offsetWidth;this.querySelector('.anim-box').classList.add('phosphor-on')" style="cursor:pointer">
+        <div class="anim-box phosphor-on">⚡</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">phosphor-on</span>
+      </div>
+    </div>
+
+    <div class="component-label">Ambient Flicker</div>
+    <div class="component-row">
+      <div class="anim-item">
+        <div class="anim-box flicker">▓</div>
+        <span style="font-size:var(--text-2xs);color:var(--color-text-faint)">flicker</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SPACING ════════════════════════════════════════════════════════════ -->
+  <section class="section" id="spacing">
+    <div class="section-header">18 — Spacing Scale</div>
+
+    <div class="component-label">4px Base Grid</div>
+    <div style="display:flex;flex-direction:column;gap:var(--space-2)">
+      <div style="display:flex;align-items:center;gap:var(--space-4)" id="spacingDemo"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="terminal.js"></script>
+<script>
+  /* ── Tab wiring ── */
+  const showcaseTabs = new TabSystem({
+    tabSelector:   '.tabs .tab-btn',
+    panelSelector: '.tab-panel',
+  });
+
+  /* ── Type selector wiring ── */
+  const typeSelector = new TypeSelector({
+    containerSelector: '.type-selector',
+    onChange: (v) => {
+      document.getElementById('selectedType').textContent = v.toUpperCase();
+    },
+  });
+
+  /* ── Tally demo: render 17 dots ── */
+  const tallyDemo = new TallyRenderer({
+    dotsContainer: document.getElementById('tallyDemo'),
+    groupSize: 5,
+  });
+  tallyDemo.render(17);
+
+  /* ── Spinner demo ── */
+  const spinner = new Spinner(document.getElementById('spinnerDemo'), '', Spinner.FRAMES_BRAILLE, 100);
+  spinner.start();
+
+  /* ── Spacing demo ── */
+  const spacingSizes = [1,2,3,4,5,6,7,8,10,12,16];
+  const spacingRow = document.getElementById('spacingDemo').parentElement;
+  spacingRow.innerHTML = '';
+  spacingSizes.forEach(n => {
+    const wrap = document.createElement('div');
+    wrap.style.display = 'flex';
+    wrap.style.alignItems = 'flex-end';
+    wrap.style.gap = '4px';
+    wrap.style.marginBottom = '6px';
+    const bar = document.createElement('div');
+    bar.style.cssText = `width:${n * 4}px;height:8px;background:var(--color-primary);box-shadow:var(--glow-xs);border-radius:var(--radius-xs)`;
+    const lbl = document.createElement('span');
+    lbl.style.cssText = 'font-size:0.55rem;color:var(--color-text-faint);letter-spacing:0.1em;white-space:nowrap';
+    lbl.textContent = `space-${n} (${n*4}px)`;
+    wrap.appendChild(bar);
+    wrap.appendChild(lbl);
+    spacingRow.appendChild(wrap);
+  });
+
+  /* ── PhosphorReveal on cards ── */
+  PhosphorReveal.run('.demo-card', { stagger: 40 });
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+/*
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  PHOSPHOR DESIGN SYSTEM — Design Tokens
+ *  tokens.css
+ *
+ *  Single source of truth for every visual value in the system.
+ *  Import this file first, before any component or utility CSS.
+ *  All other files reference only var(--*) tokens defined here.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+
+:root {
+
+  /* ── COLOUR: Backgrounds ─────────────────────────────────────────────────── */
+
+  --bg-void:        #050905;   /* Deepest black — page background              */
+  --bg-base:        #0a0f0a;   /* Standard surface — panels, cards             */
+  --bg-raised:      #0f160f;   /* Elevated surface — modals, dropdowns         */
+  --bg-overlay:     #141e14;   /* Overlay layer — tooltips, menus              */
+  --bg-input:       #0c130c;   /* Form inputs, textareas                       */
+  --bg-selection:   rgba(0,255,65,0.12); /* Text/element selection tint        */
+
+
+  /* ── COLOUR: Phosphor Green (primary accent) ─────────────────────────────── */
+
+  --phosphor-100:   #e0ffe8;   /* Near-white green — extreme highlight         */
+  --phosphor-200:   #b0ffb0;   /* Light text — body copy, secondary labels     */
+  --phosphor-300:   #39ff14;   /* Bright neon — active states, key numbers     */
+  --phosphor-400:   #00ff41;   /* Core phosphor — primary accent               */
+  --phosphor-500:   #00cc34;   /* Mid green — interactive hover                */
+  --phosphor-600:   #00b82e;   /* Muted bright — dim accent                   */
+  --phosphor-700:   #008520;   /* Dark accent — disabled active states         */
+  --phosphor-800:   #2a5a2a;   /* Border green — panel edges                  */
+  --phosphor-850:   #1a3a1a;   /* Deep accent — raised bg tint, muted panels   */
+  --phosphor-900:   #0d200d;   /* Near-void — subtle differentiation           */
+  --phosphor-950:   #061006;   /* Void-adjacent — scanline tint                */
+
+
+  /* ── COLOUR: Semantic aliases ─────────────────────────────────────────────── */
+
+  --color-primary:       var(--phosphor-400);
+  --color-primary-dim:   var(--phosphor-600);
+  --color-primary-text:  var(--phosphor-200);
+
+  --color-muted:         var(--phosphor-700);
+  --color-border:        var(--phosphor-800);
+  --color-border-dim:    var(--phosphor-850);
+
+  --color-text-base:     var(--phosphor-200);
+  --color-text-dim:      var(--phosphor-600);
+  --color-text-faint:    var(--phosphor-700);
+  --color-text-on-primary: #050905;   /* Dark text rendered on bright green bg */
+
+
+  /* ── COLOUR: Status / Signal ─────────────────────────────────────────────── */
+
+  --status-ok:           #00ff41;   /* Success / active                        */
+  --status-ok-dim:       #006620;   /* Muted success bg                        */
+  --status-warn:         #ffd700;   /* Warning                                 */
+  --status-warn-dim:     #4a3c00;   /* Muted warning bg                        */
+  --status-error:        #ff3b3b;   /* Error / destructive                     */
+  --status-error-dim:    #4a0a0a;   /* Muted error bg                          */
+  --status-info:         #00d4ff;   /* Informational                           */
+  --status-info-dim:     #003040;   /* Muted info bg                           */
+
+
+  /* ── GLOW: Named glow intensities ───────────────────────────────────────── */
+  /*
+   * Usage pattern:
+   *   box-shadow: var(--glow-sm);
+   *   text-shadow: var(--text-glow-md);
+   */
+
+  /* Box glow — for elements (buttons, dots, panels, borders) */
+  --glow-xs:    0 0  4px rgba(0,255,65,0.25);
+  --glow-sm:    0 0  8px rgba(0,255,65,0.40);
+  --glow-md:    0 0 14px rgba(0,255,65,0.50), 0 0 28px rgba(0,255,65,0.20);
+  --glow-lg:    0 0 20px rgba(0,255,65,0.60), 0 0 40px rgba(0,255,65,0.25);
+  --glow-xl:    0 0 28px rgba(0,255,65,0.70), 0 0 60px rgba(0,255,65,0.30);
+  --glow-burst: 0 0 40px rgba(0,255,65,0.80), 0 0 80px rgba(0,255,65,0.40), 0 0 120px rgba(0,255,65,0.15);
+
+  /* Inset glow — for inputs and panels with inner luminescence */
+  --glow-inset-sm: inset 0 0  6px rgba(0,255,65,0.08);
+  --glow-inset-md: inset 0 0 12px rgba(0,255,65,0.12);
+  --glow-inset-lg: inset 0 0 20px rgba(0,255,65,0.18);
+
+  /* Text glow — for headings, labels, numbers */
+  --text-glow-xs:  0 0  4px rgba(0,255,65,0.40);
+  --text-glow-sm:  0 0  8px rgba(0,255,65,0.55);
+  --text-glow-md:  0 0 12px rgba(0,255,65,0.65), 0 0 24px rgba(0,255,65,0.30);
+  --text-glow-lg:  0 0 16px rgba(0,255,65,0.80), 0 0 32px rgba(0,255,65,0.40);
+  --text-glow-xl:  0 0 24px rgba(0,255,65,1.00), 0 0 48px rgba(0,255,65,0.50);
+
+
+  /* ── TYPOGRAPHY ──────────────────────────────────────────────────────────── */
+
+  --font-mono:    'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
+
+  /* Type scale (rem) — based on terminal line rhythm */
+  --text-2xs:    0.55rem;   /* 8.8px  — micro labels, badges               */
+  --text-xs:     0.65rem;   /* 10.4px — captions, metadata                 */
+  --text-sm:     0.75rem;   /* 12px   — secondary body, button labels      */
+  --text-base:   0.875rem;  /* 14px   — primary body copy                  */
+  --text-md:     1rem;      /* 16px   — emphasis body                      */
+  --text-lg:     1.25rem;   /* 20px   — section headings                   */
+  --text-xl:     1.5rem;    /* 24px   — panel headings                     */
+  --text-2xl:    2rem;      /* 32px   — hero numbers                       */
+  --text-3xl:    2.75rem;   /* 44px   — big tally counts                   */
+  --text-4xl:    4rem;      /* 64px   — full-bleed hero                    */
+
+  /* Font weights */
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-bold:    700;
+
+  /* Letter spacing — terminal systems breathe wide */
+  --tracking-tight:  0.02em;
+  --tracking-normal: 0.08em;
+  --tracking-wide:   0.15em;
+  --tracking-wider:  0.22em;
+  --tracking-widest: 0.35em;
+
+  /* Line height */
+  --leading-tight:  1.2;
+  --leading-normal: 1.5;
+  --leading-loose:  1.8;
+
+
+  /* ── SPACING ─────────────────────────────────────────────────────────────── */
+  /*
+   * Based on a 4px base unit. Multiples of 4 create harmonic rhythm.
+   */
+
+  --space-1:    4px;
+  --space-2:    8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-5:   20px;
+  --space-6:   24px;
+  --space-7:   28px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+
+
+  /* ── BORDER RADIUS ───────────────────────────────────────────────────────── */
+  /*
+   * Terminals are square — keep radii minimal and purposeful.
+   */
+
+  --radius-none:  0px;
+  --radius-xs:    2px;
+  --radius-sm:    4px;
+  --radius-md:    6px;
+  --radius-lg:    8px;
+  --radius-pill:  9999px;
+  --radius-circle: 50%;
+
+
+  /* ── BORDERS ─────────────────────────────────────────────────────────────── */
+
+  --border-width:     1px;
+  --border-width-md:  2px;
+
+  --border-default:  1px solid var(--phosphor-800);
+  --border-dim:      1px solid var(--phosphor-850);
+  --border-bright:   1px solid var(--phosphor-400);
+  --border-glow:     1px solid var(--phosphor-400);
+  --border-focus:    1px solid var(--phosphor-300);
+
+
+  /* ── MOTION ──────────────────────────────────────────────────────────────── */
+
+  --duration-instant:   50ms;
+  --duration-fast:     100ms;
+  --duration-normal:   200ms;
+  --duration-slow:     350ms;
+  --duration-crawl:    600ms;
+
+  --ease-terminal:     cubic-bezier(0.0, 0.0, 0.2, 1);   /* Sharp in, ease out   */
+  --ease-snap:         cubic-bezier(0.4, 0.0, 0.6, 1);   /* Symmetric snap       */
+  --ease-glitch:       steps(4, end);                    /* Digital stepping     */
+
+
+  /* ── LAYOUT ──────────────────────────────────────────────────────────────── */
+
+  --layout-xs:      360px;
+  --layout-sm:      480px;
+  --layout-md:      620px;   /* Standard app width (e.g., Ticket Counter)    */
+  --layout-lg:      800px;
+  --layout-xl:      960px;
+  --layout-2xl:    1200px;
+
+  --panel-padding-sm:  var(--space-4);
+  --panel-padding-md:  var(--space-6);
+  --panel-padding-lg:  var(--space-8);
+
+
+  /* ── OPACITY ─────────────────────────────────────────────────────────────── */
+
+  --opacity-disabled:  0.35;
+  --opacity-muted:     0.55;
+  --opacity-faint:     0.75;
+
+
+  /* ── Z-INDEX LAYERS ──────────────────────────────────────────────────────── */
+
+  --z-base:       0;
+  --z-raised:    10;
+  --z-dropdown:  100;
+  --z-modal:     500;
+  --z-toast:     800;
+  --z-overlay:   900;
+  --z-scanline:  9999;  /* CRT scanline must sit above everything            */
+
+
+  /* ── SCANLINE ─────────────────────────────────────────────────────────────── */
+
+  --scanline-opacity:  0.07;
+  --scanline-size:     4px;
+
+}
